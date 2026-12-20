@@ -34,8 +34,10 @@ src/lambda_rca/
   evaluation/             Metrics (Section 2.6, Appendix F), tables, figures (Chapter 7)
   labels.py               Label schema (Table 4.2) and matching rules for Level-1/Level-2 RCA
   cli.py                  `lambda-rca` command line
+  scripts/                  make_figures.py (thesis figures); start.ps1 / stop.ps1 for long runs
 tests/                    Unit tests, including the worked example of Table F.1
 data/                     The dataset (published, R7): labels, snapshots, metrics, agent runs, baselines
+data_reps/                Dataset of the second run (repetition study, Section 7.11)
 results/                  Tables (CSV/Markdown) and figures produced by `lambda-rca evaluate` / `plots`
 ```
 
