@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: lambda-rca
+Version: 0.1.0
+Summary: Cross-layer context for LLM-based detection and root-cause analysis of configuration anomalies in AWS Lambda (master's thesis experiment code)
+Author: Khaoula Khazri
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: boto3>=1.35
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: jsonschema>=4.21
+Requires-Dist: pandas>=2.2
+Requires-Dist: numpy>=1.26
+Requires-Dist: scikit-learn>=1.5
+Requires-Dist: matplotlib>=3.8
+Requires-Dist: pillow>=10.4
+Provides-Extra: agent
+Requires-Dist: strands-agents>=1.0; extra == "agent"
+Requires-Dist: mcp>=1.9; extra == "agent"
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"

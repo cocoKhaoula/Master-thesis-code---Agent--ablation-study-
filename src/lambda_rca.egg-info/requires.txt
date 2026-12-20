@@ -1,0 +1,15 @@
+boto3>=1.35
+pyyaml>=6.0
+jsonschema>=4.21
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+matplotlib>=3.8
+pillow>=10.4
+
+[agent]
+strands-agents>=1.0
+mcp>=1.9
+
+[dev]
+pytest>=8
