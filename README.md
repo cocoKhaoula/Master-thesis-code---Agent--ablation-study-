@@ -121,16 +121,16 @@ The campaign is resumable: windows that already have a label are skipped, and so
 
 > Run `lambda-rca baselines` within **15 days** of the campaign. CloudWatch keeps 1-minute metrics only for 15 days. After the first run the metrics are cached in `data/metrics/`.
 
-## Design notes (please reflect these in the thesis text)
+## Design notes 
 
-1. **The agent runs while the fault is still active ("hold" mode).** The IAM tools and the live-configuration tool read the *current* AWS state. If the agent analysed a window after the revert, it would see the restored configuration, and the IAM/IaC layers would carry no information. So each window runs: inject → 10-min window → drift check (at minute 8) and snapshot → agent runs for L0–L4 × 1 rep → revert → 10-min recovery. The telemetry the agent queries is still limited to the fixed window `[start, end]`. Section 3.1 currently says that "the agent analyses windows after they are recorded"; it should describe this order instead.
+1. **The agent runs while the fault is still active ("hold" mode).** The IAM tools and the live-configuration tool read the *current* AWS state. If the agent analysed a window after the revert, it would see the restored configuration, and the IAM/IaC layers would carry no information. So each window runs: inject → 10-min window → drift check (at minute 8) and snapshot → agent runs for L0–L4 × 1 rep → revert → 10-min recovery. The telemetry the agent queries is still limited to the fixed window `[start, end]`. Section 3.1 The telemetry the agent queries is still limited to the fixed window `[start, end]`..
 2. **The code tool is pinned to the window end.** It only shows commits made before the end of the window, so a later `git revert` of an F5 fault cannot leak into the analysis.
 3. **Window IDs are neutral** (`W001` …). The agent gets only the ID and the time range (`data/labels/windows.jsonl`). Labels stay in `labels.jsonl` and are never passed to the agent.
 4. **Benign commits** (README notes) go into the app repo every 4 windows, so "the last commit is the fault" is not a shortcut at L4.
 5. **Matching rules are fixed before the runs.** Each label stores `accepted_layers` (Level 1) and `artifact_match` tokens (Level 2), for example `["putitem"]` for F1 or the short commit hash for F5. Level 2 also requires the correct function, because e.g. `OUTPUT_BUCKET` exists in three functions. Level 1 does not depend on k, because layer and function are single fields of the answer.
-6. **Isolation Forest and constant features.** In steady state, `errors` and `throttles` are always 0, and a tree can never split on a constant feature. Without a fix the model would be blind to exactly these symptoms. A negligible jitter (σ = 10⁻³) is added to constant training features (`baselines/iforest.py`). Section 5.5 should mention this.
+6. **Isolation Forest and constant features.** In steady state, `errors` and `throttles` are always 0, and a tree can never split on a constant feature. Without a fix the model would be blind to exactly these symptoms. A negligible jitter (σ = 10⁻³) is added to constant training features (`baselines/iforest.py`). This is described in Section 5.5 of the thesis.
 7. **Threshold alarms** are evaluated offline on the 1-minute metrics with CloudWatch alarm semantics (2 of 3 datapoints breaching). This keeps them identical across windows and reproducible.
-8. **F2 on `crud-api`** may cause no symptom, because DynamoDB calls are fast even at 128 MB / 3 s. Check this in the pilot and adjust `faults.F2` or the plan if needed.
+8. **8. **F2 on `crud-api`** may cause only a weak symptom, because DynamoDB calls are fast even at 128 MB / 3 s. This is why threshold alarms detected only 3 of the 12 F2 incidents (Section 7.2).
 
 ## Mapping to the thesis
 
